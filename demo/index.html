@@ -1,0 +1,111 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>lottery-representation.js — Demo</title>
+    <style>
+        .ljs-flex { display: flex; }
+        .ljs-ai-center { align-items: center; }
+        .ljs-flex-column { flex-direction: column; }
+        .ljs-gap-3 { gap: 1rem; }
+        .ljs-mb-5 { margin-bottom: 1.5rem; }
+        .ljs-mb-3 { margin-bottom: 0.75rem; }
+        .ljs-mb-2 { margin-bottom: 0.5rem; }
+        .ljs-ai-start { align-items: flex-start; }
+        .ljs-w-100 { width: 100%; }
+    </style>
+</head>
+
+<body>
+    <h1>lottery-representation.js demo</h1>
+
+    <div id="lottery-demo">
+        <div id="demo-list" class="ljs-flex ljs-flex-column ljs-gap-3"></div>
+    </div>
+
+    <script src="../lottery-representation.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const rows = [
+                { p1: 0.05, x1: 20, p2: 0.95, x2: 0 },
+                { p1: 0.05, x1: 40, p2: 0.95, x2: 10 },
+                { p1: 0.05, x1: 50, p2: 0.95, x2: 20 },
+                { p1: 0.05, x1: 150, p2: 0.95, x2: 50 },
+                { p1: 0.1, x1: 10, p2: 0.9, x2: 0 },
+                { p1: 0.1, x1: 20, p2: 0.9, x2: 10 },
+                { p1: 0.1, x1: 50, p2: 0.9, x2: 0 },
+                { p1: 0.25, x1: 20, p2: 0.75, x2: 0 },
+                { p1: 0.25, x1: 40, p2: 0.75, x2: 10 },
+                { p1: 0.25, x1: 50, p2: 0.75, x2: 20 },
+                { p1: 0.5, x1: 10, p2: 0.5, x2: 0 },
+                { p1: 0.5, x1: 20, p2: 0.5, x2: 10 },
+                { p1: 0.5, x1: 40, p2: 0.5, x2: 10 },
+                { p1: 0.5, x1: 50, p2: 0.5, x2: 0 },
+                { p1: 0.5, x1: 50, p2: 0.5, x2: 20 },
+                { p1: 0.5, x1: 150, p2: 0.5, x2: 0 },
+                { p1: 0.75, x1: 20, p2: 0.25, x2: 0 },
+                { p1: 0.75, x1: 40, p2: 0.25, x2: 10 },
+                { p1: 0.75, x1: 50, p2: 0.25, x2: 20 },
+                { p1: 0.9, x1: 10, p2: 0.1, x2: 0 },
+                { p1: 0.9, x1: 20, p2: 0.1, x2: 10 },
+                { p1: 0.9, x1: 50, p2: 0.1, x2: 0 },
+                { p1: 0.95, x1: 20, p2: 0.05, x2: 0 },
+                { p1: 0.95, x1: 40, p2: 0.05, x2: 10 },
+                { p1: 0.95, x1: 50, p2: 0.05, x2: 20 }
+            ];
+
+            const scale = Lottery.computeRatios(rows.map(r => ({ x1: r.x1, x2: r.x2 })));
+
+            const container = document.getElementById('demo-list');
+            rows.forEach(function (row, idx) {
+                const p1Percent = Math.round(row.p1 * 100);
+                const ratios = scale.ratioFor(row.x1, row.x2);
+
+                const rowWrapper = document.createElement('div');
+                rowWrapper.className = 'ljs-mb-5';
+
+                const label = document.createElement('h2');
+                label.className = 'ljs-mb-3';
+                label.textContent = 'Lottery ' + (idx + 1) + ': p1=' + row.p1 + ', x1=' + row.x1 + ', p2=' + row.p2 + ', x2=' + row.x2;
+                rowWrapper.appendChild(label);
+
+                const reps = document.createElement('div');
+                reps.className = 'ljs-flex ljs-flex-column ljs-gap-3 ljs-ai-center';
+
+                // representations: probabilities, payoffs, joint
+                ['alphanumeric', 'probabilities', 'payoffs', 'joint'].forEach(function (rep) {
+                    const repCol = document.createElement('div');
+                    repCol.className = 'ljs-flex ljs-flex-column ljs-ai-start ljs-w-100';
+                    repCol.style.width = '100%';
+                    const title = document.createElement('h3');
+                    title.className = 'ljs-mb-2';
+                    title.textContent = rep.charAt(0).toUpperCase() + rep.slice(1);
+                    repCol.appendChild(title);
+
+                    const opts = {
+                        x1: row.x1,
+                        x2: row.x2,
+                        p1Percent: p1Percent,
+                        representation: rep,
+                        formatFn: function (v) { return '£' + v; },
+                        el: repCol
+                    };
+                    // include height ratios for payoffs/joint
+                    if (rep === 'payoffs' || rep === 'joint') {
+                        opts.x1_ratio = ratios.x1_ratio;
+                        opts.x2_ratio = ratios.x2_ratio;
+                    }
+
+                    const instance = new Lottery(opts);
+                    reps.appendChild(repCol);
+                });
+
+                rowWrapper.appendChild(reps);
+                container.appendChild(rowWrapper);
+            });
+        });
+    </script>
+</body>
+
+</html>
