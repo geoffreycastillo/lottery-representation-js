@@ -31,14 +31,14 @@ If you use `lottery-representation.js`, please cite it!
 
 ## Demo
 
-https://geoffreycastillo.com/lottery-js-demo/
+https://geoffreycastillo.com/lottery-representation-js-demo/
 
 See also `demo/lottery-demo.html` for a representation of all the lotteries used in the paper.
 
 ## Installation
 
 
-Download `lottery-representation.js` from the [releases](https://github.com/geoffreycastillo/lottery-js/releases) and include it:
+Download `lottery-representation.js` from the [releases](https://github.com/geoffreycastillo/lottery-representation-js/releases) and include it:
 
 ```html
 <script src="/path/to/lottery-representation.js"></script>
@@ -47,14 +47,14 @@ Download `lottery-representation.js` from the [releases](https://github.com/geof
 or use a CDN such as [jsDelivr](https://www.jsdelivr.com/):
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/geoffreycastillo/lottery-js/lottery-representation.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/geoffreycastillo/lottery-representation-js/lottery-representation.min.js"></script>
 ```
 
-When you use `lottery-representation.js` in a real experiment and rely on jsDelivr, you should specify a version number by replacing `lottery-js` with `lottery-js@x.x.x` in the link, where `x.x.x` corresponds to one of the version numbers in the [releases](https://github.com/geoffreycastillo/lottery-js/releases). 
+When you use `lottery-representation.js` in a real experiment and rely on jsDelivr, you should specify a version number by replacing `lottery-representation-js` with `lottery-representation-js@x.x.x` in the link, where `x.x.x` corresponds to one of the version numbers in the [releases](https://github.com/geoffreycastillo/lottery-representation-js/releases). 
 For example, to use `0.0.0`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/geoffreycastillo/lottery-js@0.0.0/lottery-representation.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/geoffreycastillo/lottery-representation-js@0.0.0/lottery-representation.min.js"></script>
 ```
 
 Otherwise, you will use the latest version and run the risk that I push a new version while your experiment is running, which could break something.
@@ -145,6 +145,6 @@ We offer a helper to compute these ratios:
 
 ## Bugs? Suggestions?
 
-[Open an issue](https://github.com/geoffreycastillo/lottery-js/issues) or a [pull request](https://github.com/geoffreycastillo/lottery-js/pulls), or email me
+[Open an issue](https://github.com/geoffreycastillo/lottery-representation-js/issues) or a [pull request](https://github.com/geoffreycastillo/lottery-representation-js/pulls), or email me
 at [`geoffrey.castillo@ntu.ac.uk`](mailto:geoffrey.castillo@ntu.ac.uk).
 
