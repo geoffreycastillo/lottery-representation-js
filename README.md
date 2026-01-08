@@ -98,7 +98,7 @@ You can pass the following options to the `Lottery` constructor. The example bel
 
 | Option | Type | Required | Default | Description |
 |---|---:|:---:|---|---|
-| `el` | Element  id  selector | Yes | — | Container where the library will render the lottery (Element, id string, or selector). |
+| `el` | Element or  id or  selector | Yes | — | Container where the library will render the lottery (Element, id string, or selector). |
 | `x1`, `x2` | Number | Yes | — | Payoff values for the first and second outcomes. Must be finite numbers. |
 | `p1Percent` | Number (0..100) | Yes | — | Probability percentage for the first outcome; second is 100 - `p1Percent`. |
 | `representation` | String | Yes | — | One of `'alphanumeric'`, `'probabilities'`, `'payoffs'`, or `'joint'`. Controls whether only the textual description, widths, heights, or both are shown. |
